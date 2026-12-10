@@ -21,10 +21,11 @@ Käytetyt tietoliikenneprotokollat:
 
 Tietokannan rakenne.
 
-
-
+Tietokanta on luotu MariaDB:llä ja sinne on tallennettu langattomasti siirretty mittausdata kiihtyvyysanturista.
 
 
 <img width="782" height="677" alt="image" src="https://github.com/user-attachments/assets/cfa92de7-50aa-44a4-a0b6-9363e36c27b8" />
 
 K-Means clusterit ja punaisella X-merkillä merkityt keskipisteet.
+
+Koneoppimisella opetettu ja käsitelty data.
