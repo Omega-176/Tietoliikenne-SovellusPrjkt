@@ -1,0 +1,109 @@
+
+import numpy as np
+import matplotlib.pyplot as plt
+import csv
+import re
+
+testidata = []
+
+with open("data.csv", "r") as file:
+    for row in csv.reader(file):
+        values = re.findall(r'Sensor [BCD]:? (\d+)', row[0])
+
+        if len(values) == 3:
+            testidata.append([int(x) for x in values])
+
+testidata = np.array(testidata)
+
+print("Measurements loaded:", len(testidata))
+print("First 5 measurements:", testidata[:5])
+
+
+def laskeE(p1, p2):
+    return np.sqrt(
+        (p1[0] - p2[0])**2 +
+        (p1[1] - p2[1])**2 +
+        (p1[2] - p2[2])**2
+    )
+
+# Initialize six random centroids
+kp = testidata[np.random.choice(testidata.shape[0], 6, replace=False)]
+
+labels = np.zeros(testidata.shape[0], dtype=int)
+
+for x in range(10):
+
+    # Reset cumulative values every iteration
+    cum = np.zeros((6, 4))
+
+    for i in range(testidata.shape[0]):
+
+        etäisyys = np.zeros(6)
+
+        for j in range(6):
+            etäisyys[j] = laskeE(kp[j], testidata[i])
+
+        voittaja = np.argmin(etäisyys)
+
+        cum[voittaja, 3] += 1
+        cum[voittaja, 0:3] += testidata[i]
+
+    # Calculate new centroids
+    for i in range(6):
+        if cum[i, 3] != 0:
+            kp[i] = cum[i, 0:3] / cum[i, 3]
+        else:
+            kp[i] = testidata[np.random.choice(testidata.shape[0])]
+
+lopulliset = np.zeros((6, 3))
+rivi = np.argmax(kp[:,0])
+lopulliset[0, :] = kp[rivi, :] 
+rivi = np.argmin(kp[:,0])
+lopulliset[1, :] = kp[rivi, :] 
+
+rivi = np.argmax(kp[:,1])
+lopulliset[2, :] = kp[rivi, :] 
+rivi = np.argmin(kp[:,1])
+lopulliset[3, :] = kp[rivi, :]
+
+rivi = np.argmax(kp[:,2])
+lopulliset[4, :] = kp[rivi, :] 
+rivi = np.argmin(kp[:,2])
+lopulliset[5, :] = kp[rivi, :]
+
+print("Final centroids:", lopulliset)
+
+# Plotting
+fig = plt.figure()
+ax = fig.add_subplot(111, projection='3d')
+
+sc = ax.scatter(
+    testidata[:, 0],
+    testidata[:, 1],
+    testidata[:, 2],
+    c=labels,
+    cmap='viridis',
+    s=10
+)
+
+fig.colorbar(sc, label='Cluster')
+
+# Plot actual centroids
+ax.scatter(
+    kp[:, 0],
+    kp[:, 1],
+    kp[:, 2],
+    color='red',
+    marker='X',
+    s=100,
+    label='Centroids'
+)
+
+ax.set_box_aspect((1, 1, 1))
+ax.set_xlabel('Sensor B')
+ax.set_ylabel('Sensor C')
+ax.set_zlabel('Sensor D')
+ax.set_title('K-means clustering (3D)')
+ax.legend()
+
+plt.show()
