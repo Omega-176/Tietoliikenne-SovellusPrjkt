@@ -31,3 +31,8 @@ Tietokanta on luotu MariaDB:llä ja sinne on tallennettu langattomasti siirretty
 K-Means clusterit ja punaisella X-merkillä merkityt keskipisteet.
 
 Koneoppimisella opetettu ja käsitelty data.
+
+
+<img width="985" height="822" alt="image" src="https://github.com/user-attachments/assets/bd0a5479-b527-4621-a1fd-aa72867bf074" />
+Confusion Matrix
+
